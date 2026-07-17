@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Marganzo Restaurante | Cocina Tradicional Campechana en Campeche",
+    "description": "Marganzo Restaurante, ícono de la cocina campechana en el Centro Histórico de San Francisco de Campeche. Pescados, mariscos, meseras de época y música de trío en vivo.",
+    "ogImage": "/images/foto-04.jpg"
+  },
+  "nav": {
+    "inicio": "Inicio",
+    "cocina": "Nuestra Cocina",
+    "bebidas": "Bebidas",
+    "lugar": "El Lugar",
+    "eventos": "Eventos",
+    "visitanos": "Visítanos",
+    "reservar": "Reservar"
+  },
+  "hero": {
+    "brand": "Marganzo",
+    "eyebrow": "Con sabor a tradición",
+    "title": "Sabor de Campeche, desde hace generaciones",
+    "subtitle": "Restaurante de comida regional y mariscos en el corazón del centro histórico de la ciudad de Campeche.",
+    "ctaMenu": "Ver Menú",
+    "ctaWa": "Reservar por WhatsApp"
+  },
+  "historia": {
+    "eyebrow": "Nuestra Historia",
+    "title": "Una casona campechana con historia que se sirve en cada plato",
+    "p1": "Durante décadas, Marganzo ha sido testigo y custodio del sabor tradicional de Campeche. Entre muros coloniales del Centro Histórico, hemos recibido a generaciones de familias, viajeros y huéspedes ilustres.",
+    "p2": "En 1998 tuvimos el honor de ofrecer el banquete oficial para la Casa Blanca durante la visita presidencial estadounidense, llevando los sabores del Golfo de México a una mesa de talla internacional.",
+    "p3": "Hoy seguimos cocinando con las recetas heredadas, los productos del mar más frescos y el orgullo de ser un símbolo vivo de la gastronomía campechana.",
+    "stat1Number": "1998",
+    "stat1Label": "Banquete oficial para la Casa Blanca",
+    "stat2Number": "+30",
+    "stat2Label": "Años de tradición campechana",
+    "stat3Number": "+50",
+    "stat3Label": "Platillos en nuestra carta campechana"
+  }
+}

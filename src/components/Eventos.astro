@@ -1,0 +1,88 @@
+---
+/*
+  Sección "Eventos y Banquetes".
+  - Destaca capacidad para 250 personas, bodas, XV años, eventos corporativos, coffee breaks.
+  - CTA fuerte: "Cotizar tu evento por WhatsApp".
+  - Fondo crema con foto grande del salón a la izquierda y lista de tipos de eventos a la derecha.
+*/
+import { Users, Cake, Briefcase, Coffee, Heart, MessageCircle } from "lucide-astro";
+import { contacto } from "../i18n";
+
+// 📷 Foto del interior del restaurante con mesas preparadas — arcos coloniales,
+// manteles individuales Marganzo, copas de cristal y bar al fondo.
+const fotoEventos = "/images/salon-interior.jpg";
+
+const tiposEvento = [
+  { icon: Heart, titulo: "Bodas", desc: "Celebra tu boda en una casona colonial inolvidable." },
+  { icon: Cake, titulo: "XV Años", desc: "El escenario perfecto para una quinceañera elegante." },
+  { icon: Briefcase, titulo: "Eventos Corporativos", desc: "Espacios privados con servicio profesional." },
+  { icon: Coffee, titulo: "Coffee Breaks", desc: "Pausas con sabor para tus reuniones de trabajo." },
+];
+---
+
+<section id="eventos" class="py-20 lg:py-32 bg-background-dark relative overflow-hidden">
+  <!-- Línea decorativa ocre superior -->
+  <div class="absolute top-0 left-0 right-0 h-px bg-accent/40"></div>
+
+  <div class="container">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <!-- Imagen del salón -->
+      <div class="reveal relative">
+        <img
+          src={fotoEventos}
+          alt="Salón de eventos de Marganzo preparado para banquete"
+          class="w-full h-[420px] lg:h-[560px] object-cover rounded-sm shadow-soft"
+          loading="lazy"
+          decoding="async"
+        />
+        <!-- Badge capacidad -->
+        <div class="absolute -bottom-5 left-5 sm:-bottom-6 sm:left-8 bg-primary text-background px-6 py-4 shadow-soft">
+          <div class="flex items-center gap-3">
+            <Users size={28} strokeWidth={1.5} />
+            <div>
+              <p class="font-serif text-2xl leading-none">250</p>
+              <p class="text-[10px] uppercase tracking-[0.2em] mt-1">Comensales</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenido -->
+      <div class="reveal" style="transition-delay:200ms">
+        <p class="section-eyebrow mb-4">Eventos y Banquetes</p>
+        <h2 class="section-title mb-6">Tu celebración con sabor a Campeche</h2>
+        <p class="text-foreground-muted leading-relaxed mb-10 max-w-xl">
+          Nuestros salones tienen capacidad hasta para 250 personas. Convertimos
+          cada evento en una experiencia memorable, con cocina campechana de autor
+          y atención personalizada.
+        </p>
+
+        <!-- Grid de tipos de evento -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
+          {tiposEvento.map((e) => (
+            <div class="flex gap-4 items-start group">
+              <div class="h-11 w-11 shrink-0 inline-flex items-center justify-center rounded-sm bg-accent/15 text-primary group-hover:bg-primary group-hover:text-background transition-colors duration-300">
+                <e.icon size={20} strokeWidth={1.8} />
+              </div>
+              <div>
+                <p class="font-serif text-lg text-foreground">{e.titulo}</p>
+                <p class="text-xs text-foreground-muted leading-relaxed mt-1">{e.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- CTA fuerte -->
+        <a
+          href={contacto.whatsappEvento}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary text-base px-8 py-4"
+        >
+          <MessageCircle size={18} strokeWidth={2} />
+          Cotizar tu evento por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

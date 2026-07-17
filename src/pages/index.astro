@@ -1,0 +1,33 @@
+---
+/*
+  Página principal de Marganzo Restaurante (español).
+  Ensambla todas las secciones en el orden definido en el brief:
+    1. Hero (full screen)
+    2. Historia
+    3. Nuestra Cocina (platillos)
+    4. Bebidas y Cocteles
+    5. Galería del lugar
+    6. Eventos y Banquetes
+    7. Visítanos (info + mapa)
+
+  El Header, Footer y botón flotante de WhatsApp viven en Layout.astro.
+*/
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Historia from "../components/Historia.astro";
+import Destacados from "../components/Destacados.astro";
+import Bebidas from "../components/Bebidas.astro";
+import Galeria from "../components/Galeria.astro";
+import Eventos from "../components/Eventos.astro";
+import Visitanos from "../components/Visitanos.astro";
+---
+
+<Layout locale="es">
+  <Hero locale="es" />
+  <Historia locale="es" />
+  <Destacados />
+  <Bebidas />
+  <Galeria />
+  <Eventos />
+  <Visitanos />
+</Layout>

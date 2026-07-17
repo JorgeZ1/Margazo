@@ -1,0 +1,164 @@
+---
+/*
+  Botón flotante de WhatsApp en esquina inferior derecha.
+  Incluye un bocadillo de chat ("speech bubble") que aparece cada cierto tiempo
+  con mensajes rotativos. Cada mensaje del bocadillo lleva a un texto de WhatsApp
+  contextual diferente — así el staff sabe de qué tipo de interés viene el cliente.
+
+  Comportamiento:
+  - Aparece por primera vez ~6 segundos después de cargar la página.
+  - Cambia el mensaje + link cada 12 segundos (4 mensajes en rotación).
+  - Botón X para cerrarlo manualmente — si se cierra, no vuelve a aparecer en la sesión.
+  - Recordatorio guardado en sessionStorage (no molesta al recargar dentro de la misma visita).
+  - El botón verde principal usa el mensaje genérico "más información".
+*/
+import { MessageCircle, X } from "lucide-astro";
+import { contacto } from "../i18n";
+---
+
+<div class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50">
+  <!-- Bocadillo de chat (oculto por defecto, se muestra con JS) -->
+  <div
+    id="wa-bubble"
+    class="hidden absolute bottom-full right-0 mb-3 w-[260px] sm:w-[280px] bg-background rounded-lg shadow-lg border border-accent/30 p-4 pr-9 origin-bottom-right opacity-0 scale-95 transition-all duration-300 ease-out"
+    role="dialog"
+    aria-label="Mensaje de WhatsApp"
+  >
+    <!-- Botón cerrar -->
+    <button
+      id="wa-bubble-close"
+      type="button"
+      aria-label="Cerrar mensaje"
+      class="absolute top-2 right-2 h-6 w-6 inline-flex items-center justify-center text-foreground-muted hover:text-foreground rounded-full hover:bg-foreground/5 transition"
+    >
+      <X size={14} strokeWidth={2} />
+    </button>
+
+    <!-- Encabezado -->
+    <div class="flex items-center gap-2 mb-1.5">
+      <span class="h-2 w-2 rounded-full bg-[#25D366] animate-pulse"></span>
+      <p class="text-[11px] font-medium text-foreground-muted uppercase tracking-wider">Marganzo · En línea</p>
+    </div>
+
+    <!-- Mensaje rotativo -->
+    <p
+      id="wa-bubble-text"
+      class="font-serif text-base text-foreground leading-snug transition-opacity duration-300"
+    >
+      ¡Hola! ¿Te gustaría reservar?
+    </p>
+
+    <!-- Botón CTA dentro del bocadillo (el href se actualiza dinámicamente según el mensaje activo) -->
+    <a
+      id="wa-bubble-cta"
+      href={contacto.whatsappReserva}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:text-primary-600 transition"
+    >
+      Escríbenos →
+    </a>
+
+    <!-- "Picudo" del bocadillo apuntando al botón -->
+    <span class="absolute -bottom-1.5 right-6 h-3 w-3 bg-background border-r border-b border-accent/30 rotate-45"></span>
+  </div>
+
+  <!-- Botón principal: usa el mensaje genérico de "más información" para no asumir intención -->
+  <a
+    href={contacto.whatsappInfo}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Escribir por WhatsApp"
+    class="relative block group"
+  >
+    <span class="absolute inset-0 rounded-full bg-[#25D366] opacity-60 animate-ping group-hover:opacity-0"></span>
+    <span class="relative flex items-center justify-center h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-[#25D366] text-white shadow-lg hover:scale-105 transition-transform duration-300">
+      <MessageCircle size={28} strokeWidth={2} />
+    </span>
+    <span class="sr-only">Reservar por WhatsApp</span>
+  </a>
+</div>
+
+<script is:inline>
+  (() => {
+    const bubble = document.getElementById("wa-bubble");
+    const bubbleText = document.getElementById("wa-bubble-text");
+    const bubbleCta = document.getElementById("wa-bubble-cta");
+    const closeBtn = document.getElementById("wa-bubble-close");
+    if (!bubble || !bubbleText || !bubbleCta || !closeBtn) return;
+
+    // Mensajes rotativos: cada uno con su propio link de WhatsApp pre-rellenado.
+    // Así el cliente que pregunta por "grupo" abre WhatsApp con texto sobre grupo,
+    // el que pregunta por "especialidades" abre con ese contexto, etc.
+    const mensajes = [
+      {
+        texto: "¡Hola! ¿Te gustaría reservar?",
+        link: "https://wa.me/5219811249018?text=Hola%20Marganzo%2C%20me%20gustar%C3%ADa%20hacer%20una%20reservaci%C3%B3n",
+      },
+      {
+        texto: "Pregunta por nuestras especialidades del día",
+        link: "https://wa.me/5219811249018?text=Hola%20Marganzo%2C%20quiero%20preguntar%20por%20las%20especialidades%20del%20d%C3%ADa",
+      },
+      {
+        texto: "Te respondemos en minutos 🙋‍♀️",
+        link: "https://wa.me/5219811249018?text=Hola%20Marganzo%2C%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n",
+      },
+      {
+        texto: "¿Vienes en grupo? Cotiza tu evento aquí",
+        link: "https://wa.me/5219811249018?text=Hola%20Marganzo%2C%20venimos%20en%20grupo%20y%20quisi%C3%A9ramos%20cotizar",
+      },
+    ];
+
+    // Si ya fue cerrado en esta sesión, no mostrar
+    if (sessionStorage.getItem("wa-bubble-dismissed") === "1") return;
+
+    let index = 0;
+    let rotateTimer = null;
+
+    function showBubble() {
+      bubble.classList.remove("hidden");
+      // Permite que el navegador aplique el display antes de animar
+      requestAnimationFrame(() => {
+        bubble.classList.remove("opacity-0", "scale-95");
+        bubble.classList.add("opacity-100", "scale-100");
+      });
+    }
+
+    function hideBubble(remember) {
+      bubble.classList.remove("opacity-100", "scale-100");
+      bubble.classList.add("opacity-0", "scale-95");
+      setTimeout(() => bubble.classList.add("hidden"), 300);
+      if (remember) {
+        sessionStorage.setItem("wa-bubble-dismissed", "1");
+        if (rotateTimer) clearInterval(rotateTimer);
+      }
+    }
+
+    function rotateMessage() {
+      // Fade out → cambiar texto + link contextual → fade in
+      bubbleText.style.opacity = "0";
+      setTimeout(() => {
+        index = (index + 1) % mensajes.length;
+        bubbleText.textContent = mensajes[index].texto;
+        bubbleCta.href = mensajes[index].link;
+        bubbleText.style.opacity = "1";
+      }, 300);
+    }
+
+    // Primera aparición: 6 segundos después de cargar
+    // Inicializa con el primer mensaje y su link correspondiente
+    bubbleText.textContent = mensajes[0].texto;
+    bubbleCta.href = mensajes[0].link;
+    setTimeout(() => {
+      showBubble();
+      // Rotar mensaje cada 12 segundos
+      rotateTimer = setInterval(rotateMessage, 12000);
+    }, 6000);
+
+    closeBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      hideBubble(true);
+    });
+  })();
+</script>

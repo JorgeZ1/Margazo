@@ -1,0 +1,109 @@
+/*
+  Estilos globales de Marganzo Restaurante.
+  - Importa Tailwind.
+  - Define utilidades para títulos colonial, molduras ocre y animaciones de scroll.
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #b33a2a;
+    --color-background: #f5ebd8;
+    --color-foreground: #1a1a1a;
+    --color-accent: #d4a24c;
+    --color-secondary: #3f5b3a;
+    --color-wood: #5c3a21;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "kern", "liga", "calt";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+    font-weight: 500;
+  }
+
+  ::selection {
+    background: rgba(212, 162, 76, 0.4);
+    color: var(--color-foreground);
+  }
+}
+
+@layer components {
+  /* Línea decorativa ocre tipo moldura colonial */
+  .ornament-line {
+    @apply flex items-center justify-center gap-3 text-accent;
+  }
+  .ornament-line::before,
+  .ornament-line::after {
+    content: "";
+    @apply h-px w-12 sm:w-20 bg-accent/50;
+  }
+
+  /* Eyebrow/label sobre títulos de sección */
+  .section-eyebrow {
+    @apply uppercase tracking-[0.25em] text-xs sm:text-sm text-accent-600 font-medium;
+  }
+
+  /* Título de sección estándar */
+  .section-title {
+    @apply font-serif text-display-md text-foreground;
+  }
+
+  /* Botón base */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 ease-out;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-background hover:bg-primary-600 shadow-soft;
+  }
+
+  .btn-accent {
+    @apply btn bg-accent text-foreground hover:bg-accent-500 hover:text-background shadow-soft;
+  }
+
+  .btn-outline {
+    @apply btn border border-background text-background hover:bg-background hover:text-foreground;
+  }
+
+  .btn-outline-dark {
+    @apply btn border border-foreground/30 text-foreground hover:bg-foreground hover:text-background;
+  }
+}
+
+@layer utilities {
+  /* Estado inicial para animaciones fade-in al hacer scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.9s ease-out,
+      transform 0.9s ease-out;
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Esconder scrollbar pero mantener funcionalidad */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

@@ -1,0 +1,93 @@
+---
+/*
+  Sección "Nuestra Cocina" en la home (teaser).
+  - Muestra SOLO los platillos marcados como `destacado: true` en menu.ts.
+  - Layout compacto y elegante: grid 2-4 columnas según viewport.
+  - CTA grande al final que lleva a la página /menu con el catálogo completo.
+
+  Pensado para no saturar la home — el menú completo vive en su propia página.
+*/
+import { Sparkles, ArrowRight } from "lucide-astro";
+import { platillosDestacados } from "../data/menu";
+---
+
+<section id="cocina" class="py-20 lg:py-32 bg-background-light">
+  <div class="container">
+    <!-- Encabezado -->
+    <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+      <p class="ornament-line section-eyebrow mb-5">Nuestra Cocina</p>
+      <h2 class="section-title mb-6">Las especialidades de la casa</h2>
+      <p class="text-foreground-muted leading-relaxed">
+        Estos son los platillos que han hecho de Marganzo un ícono campechano.
+        Recetas heredadas, productos frescos del Golfo y la sazón de siempre.
+      </p>
+    </div>
+
+    <!-- Grid de destacados -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+      {platillosDestacados.map((p, i) => (
+        <article
+          class="group reveal bg-background border border-accent/15 hover:border-accent/50 transition-all duration-500 hover:-translate-y-1 hover:shadow-soft flex flex-col"
+          style={`transition-delay:${(i % 4) * 100}ms`}
+        >
+          <div class="relative aspect-square overflow-hidden">
+            {p.image ? (
+              <img
+                src={p.image}
+                alt={p.nombre}
+                class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <div class="h-full w-full bg-gradient-to-br from-background-dark via-accent/20 to-background-dark flex items-center justify-center p-6 relative">
+                <div class="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_30%_30%,#D4A24C_1px,transparent_1px)] [background-size:18px_18px]"></div>
+                <div class="absolute inset-3 border border-accent/40 rounded-sm"></div>
+                <div class="relative text-center">
+                  <span class="block text-accent text-2xl mb-2">✦</span>
+                  <p class="font-serif text-foreground/70 text-lg leading-tight">{p.nombre}</p>
+                  <span class="block text-accent text-2xl mt-2">✦</span>
+                </div>
+              </div>
+            )}
+            <!-- Badge "Especialidad" -->
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-primary text-background text-[10px] uppercase tracking-[0.15em] px-3 py-1.5 font-medium shadow-soft">
+              <Sparkles size={12} strokeWidth={2} />
+              Especialidad
+            </span>
+          </div>
+          <div class="p-5 lg:p-6 flex-1 flex flex-col">
+            <h3 class="font-serif text-xl lg:text-2xl text-foreground group-hover:text-primary transition-colors duration-300 leading-tight">
+              {p.nombre}
+            </h3>
+            <p class="mt-2 text-sm text-foreground-muted leading-relaxed">
+              {p.descripcion}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- CTA grande al menú completo -->
+    <div class="mt-16 lg:mt-20 reveal">
+      <div class="relative max-w-3xl mx-auto bg-background border border-accent/30 px-6 py-10 sm:px-12 sm:py-14 text-center overflow-hidden">
+        <!-- Moldura ocre decorativa -->
+        <div class="absolute inset-3 border border-accent/20 pointer-events-none"></div>
+        <div class="relative">
+          <p class="section-eyebrow mb-4">La Carta Completa</p>
+          <h3 class="font-serif text-3xl sm:text-4xl text-foreground mb-4 leading-tight">
+            Conoce todo el menú de Marganzo
+          </h3>
+          <p class="text-foreground-muted max-w-xl mx-auto mb-8 leading-relaxed">
+            Más de 60 platillos en 9 categorías: entradas, sopas, especialidades campechanas,
+            pescados, mariscos, carnes, desayunos, pastas y postres.
+          </p>
+          <a href="/menu" class="btn-primary text-base px-8 py-4 inline-flex">
+            Ver carta completa
+            <ArrowRight size={16} strokeWidth={2} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

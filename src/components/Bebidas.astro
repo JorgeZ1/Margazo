@@ -1,0 +1,113 @@
+---
+/*
+  Sección "Bebidas y Cocteles".
+  - Fondo oscuro (wood) para contraste con secciones cremas.
+  - Layout horizontal: grid de fotos reales de tragos a la izquierda + lista a la derecha.
+  - Fotos: cocteles y bebidas de la casa proporcionadas por el restaurante.
+*/
+import { Wine, GlassWater } from "lucide-astro";
+
+// Fotos reales de bebidas/cocteles de Marganzo
+const fotosBebidas = [
+  { src: "/images/champagne-maya.jpg",      alt: "Champagne Maya — coctel de la casa" },
+  { src: "/images/mezcalita-de-jamaica.jpg", alt: "Mezcalita de Jamaica" },
+  { src: "/images/fantasia-marganzo-bebida.jpg", alt: "Fantasía Marganzo" },
+  { src: "/images/smoothie-de-fresa.jpg",   alt: "Smoothie de fresa" },
+];
+
+const bebidas = [
+  {
+    nombre: "Champagne Maya",
+    descripcion: "Coctel de la casa con champagne, frutas regionales y un toque maya.",
+  },
+  {
+    nombre: "Fantasía Marganzo",
+    descripcion: "Nuestro coctel insignia — receta secreta con sabores tropicales.",
+  },
+  {
+    nombre: "Mezcalita de Jamaica",
+    descripcion: "Mezcal artesanal con infusión de jamaica, limón y un toque de sal de gusano.",
+  },
+  {
+    nombre: "Margarita Tamarindo",
+    descripcion: "Tamarindo natural, tequila reposado y escarchada de sal de gusano.",
+  },
+  {
+    nombre: "Margarita Clásica",
+    descripcion: "Tequila blanco, triple sec, lima fresca y escarchada de sal.",
+  },
+  {
+    nombre: "Vinos Mexicanos",
+    descripcion: "Selección de etiquetas de Valle de Guadalupe, Querétaro y Coahuila.",
+  },
+  {
+    nombre: "Cervezas Artesanales y Nacionales",
+    descripcion: "Variedad de cervezas frías, ideales para acompañar mariscos del Golfo.",
+  },
+  {
+    nombre: "Horchata, Aguas Frescas y Smoothies",
+    descripcion: "Recetas tradicionales del día: jamaica, tamarindo, chaya, horchata con coco.",
+  },
+];
+---
+
+<section id="bebidas" class="relative py-20 lg:py-32 bg-wood text-background overflow-hidden">
+  <!-- Patrón decorativo de fondo muy sutil -->
+  <div class="absolute inset-0 opacity-[0.04] bg-[radial-gradient(circle_at_20%_20%,#D4A24C_1px,transparent_1px)] [background-size:32px_32px]"></div>
+
+  <div class="container relative">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <!-- Columna izquierda: grid 2x2 de fotos de cocteles -->
+      <!--
+        Moldura ocre simétrica envolviendo las 4 fotos en los 4 lados.
+        El padding del wrapper crea el aire entre el borde y las fotos.
+      -->
+      <div class="reveal order-2 lg:order-1 relative border border-accent/60 rounded-sm p-3 sm:p-4">
+        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+          {fotosBebidas.map((f) => (
+            <div class="overflow-hidden rounded-sm group">
+              <img
+                src={f.src}
+                alt={f.alt}
+                class="block w-full h-[200px] sm:h-[260px] lg:h-[300px] object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Columna derecha: lista de bebidas -->
+      <div class="reveal order-1 lg:order-2" style="transition-delay:200ms">
+        <p class="section-eyebrow !text-accent-300 mb-4 flex items-center gap-3">
+          <Wine size={16} strokeWidth={1.8} class="text-accent" />
+          Bebidas y Cocteles
+        </p>
+        <h2 class="font-serif text-display-md text-background mb-8">
+          Para acompañar el sabor del Golfo
+        </h2>
+        <p class="text-background/70 leading-relaxed mb-10 max-w-xl">
+          Una carta de bebidas pensada para realzar cada platillo. Cocteles de autor,
+          vinos seleccionados y bebidas tradicionales preparadas al momento.
+        </p>
+
+        <ul class="divide-y divide-accent/20 border-y border-accent/20">
+          {bebidas.map((b) => (
+            <li class="py-5 flex gap-4 items-start group">
+              <GlassWater size={20} strokeWidth={1.6} class="text-accent-300 mt-1 shrink-0 group-hover:text-accent transition" />
+              <div>
+                <p class="font-serif text-lg lg:text-xl text-background group-hover:text-accent-200 transition">
+                  {b.nombre}
+                </p>
+                <p class="text-sm text-background/65 leading-relaxed mt-1">
+                  {b.descripcion}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+---
+/*
+  Sección "El Lugar" - Galería del restaurante.
+  - Grid asimétrico tipo masonry con 8 fotos.
+  - Mezcla: fachada, interior, meseras de época, música en vivo, salón de eventos.
+  - Hover suave con zoom y overlay para indicar interactividad.
+*/
+
+// 📷 REEMPLAZAR cada foto con su categoría correspondiente.
+// Mantén la propiedad `span` para que el masonry funcione bien (1 o 2 columnas).
+const fotos = [
+  { src: "/images/foto-13.jpg", alt: "Fachada colonial de Marganzo Restaurante", span: "row-span-2" },
+  { src: "/images/foto-14.jpg", alt: "Interior del comedor principal", span: "" },
+  { src: "/images/foto-15.jpg", alt: "Meseras vestidas de época colonial", span: "" },
+  { src: "/images/foto-16.jpg", alt: "Trío en vivo amenizando la comida", span: "row-span-2" },
+  { src: "/images/foto-17.jpg", alt: "Salón de eventos preparado para banquete", span: "" },
+  { src: "/images/foto-18.jpg", alt: "Mesa servida con platillos campechanos", span: "" },
+  { src: "/images/foto-19.jpg", alt: "Detalle decorativo colonial", span: "" },
+  { src: "/images/foto-20.jpg", alt: "Patio interior del restaurante", span: "" },
+];
+---
+
+<section id="lugar" class="py-20 lg:py-32 bg-background">
+  <div class="container">
+    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+      <p class="ornament-line section-eyebrow mb-5">El Lugar</p>
+      <h2 class="section-title mb-6">Entra a una casona campechana</h2>
+      <p class="text-foreground-muted leading-relaxed">
+        Recorre nuestros salones, terrazas y rincones. Cada espacio guarda el alma
+        colonial de Campeche, con detalles que evocan otra época.
+      </p>
+    </div>
+
+    <!-- Grid masonry asimétrico (usa grid-auto-rows + row-span en algunas fotos) -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 auto-rows-[180px] sm:auto-rows-[220px] lg:auto-rows-[260px]">
+      {fotos.map((f, i) => (
+        <figure
+          class={`group relative overflow-hidden rounded-sm reveal ${f.span}`}
+          style={`transition-delay:${i * 70}ms`}
+        >
+          <img
+            src={f.src}
+            alt={f.alt}
+            class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/30 transition-colors duration-500"></div>
+          <figcaption class="absolute bottom-0 left-0 right-0 px-4 py-3 text-background text-xs sm:text-sm opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 bg-gradient-to-t from-foreground/80 to-transparent">
+            {f.alt}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

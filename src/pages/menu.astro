@@ -1,0 +1,60 @@
+---
+/*
+  Página /menu — La carta completa de Marganzo.
+  Reusa el Layout y solo monta el componente MenuCompleto (catálogo categorizado).
+*/
+import Layout from "../layouts/Layout.astro";
+import MenuCompleto from "../components/MenuCompleto.astro";
+import { ArrowLeft, MessageCircle } from "lucide-astro";
+import { contacto } from "../i18n";
+---
+
+<Layout
+  locale="es"
+  title="Carta Completa | Marganzo Restaurante Campeche"
+  description="Conoce la carta completa de Marganzo: entradas, sopas, especialidades campechanas, mariscos del Golfo, pescados, carnes, desayunos y postres tradicionales."
+>
+  <!-- Encabezado de la página -->
+  <header class="pt-32 lg:pt-40 pb-10 bg-background-dark border-b border-accent/30 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.04] bg-[radial-gradient(circle_at_20%_20%,#5C3A21_1px,transparent_1px)] [background-size:32px_32px]"></div>
+    <div class="container relative">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-sm text-foreground-muted hover:text-primary transition mb-6"
+      >
+        <ArrowLeft size={16} strokeWidth={2} />
+        Volver al inicio
+      </a>
+      <p class="section-eyebrow mb-4">Nuestra Carta</p>
+      <h1 class="font-serif text-display-md text-foreground max-w-3xl leading-tight">
+        El menú completo de Marganzo Restaurante
+      </h1>
+      <p class="mt-6 text-foreground-muted max-w-2xl leading-relaxed">
+        Sabores tradicionales campechanos, productos frescos del Golfo y recetas
+        heredadas por generaciones. Los precios pueden variar — consulta a tu mesero.
+      </p>
+    </div>
+  </header>
+
+  <!-- Catálogo completo con tabs por categoría -->
+  <MenuCompleto />
+
+  <!-- CTA inferior para reservar -->
+  <section class="py-16 lg:py-24 bg-wood text-background text-center">
+    <div class="container">
+      <h2 class="font-serif text-display-sm mb-4">¿Listo para visitarnos?</h2>
+      <p class="text-background/70 max-w-xl mx-auto mb-8 leading-relaxed">
+        Reserva tu mesa y vive la experiencia campechana de Marganzo.
+      </p>
+      <a
+        href={contacto.whatsappMenu}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-accent text-base px-8 py-4 inline-flex"
+      >
+        <MessageCircle size={18} strokeWidth={2} />
+        Reservar por WhatsApp
+      </a>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,97 @@
+---
+/*
+  Footer en color wood (café tabaco) con texto crema.
+  Estructura: logo + copy breve, navegación rápida, redes sociales, créditos y derechos.
+*/
+import { Facebook, Instagram, MapPin, Phone, Mail } from "lucide-astro";
+import { contacto, type Locale } from "../i18n";
+
+export interface Props {
+  locale?: Locale;
+}
+const { locale = "es" } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-wood text-background/90">
+  <div class="container py-14 lg:py-20">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-16">
+      <!-- Columna 1: logo y copy -->
+      <div>
+        <div class="flex items-center gap-3 mb-5">
+          <img
+            src="/images/logo.jpg"
+            alt="Logo Marganzo Restaurante"
+            width="56"
+            height="56"
+            class="h-14 w-14 rounded-full object-cover ring-1 ring-accent/40"
+            loading="lazy"
+          />
+          <div>
+            <p class="font-serif text-2xl text-background">Marganzo</p>
+            <p class="text-[11px] uppercase tracking-[0.3em] text-accent-300">Restaurante</p>
+          </div>
+        </div>
+        <p class="text-sm text-background/70 leading-relaxed max-w-sm">
+          Cocina tradicional campechana en el corazón del Centro Histórico de Campeche.
+          Décadas de sabor, tradición y hospitalidad colonial.
+        </p>
+      </div>
+
+      <!-- Columna 2: contacto -->
+      <div>
+        <h3 class="font-serif text-xl text-background mb-5">Contacto</h3>
+        <ul class="space-y-3 text-sm text-background/80">
+          <li class="flex items-start gap-3">
+            <MapPin size={16} class="mt-0.5 text-accent-300 shrink-0" />
+            <span>{contacto.direccion.calle}, {contacto.direccion.colonia}<br />{contacto.direccion.ciudad}, {contacto.direccion.estado}</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <Phone size={16} class="text-accent-300 shrink-0" />
+            <a href={contacto.telefonoLink} class="hover:text-background transition">{contacto.telefono}</a>
+          </li>
+          <li class="flex items-center gap-3">
+            <Mail size={16} class="text-accent-300 shrink-0" />
+            <a href={`mailto:${contacto.correo}`} class="hover:text-background transition">{contacto.correo}</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: redes y enlaces -->
+      <div>
+        <h3 class="font-serif text-xl text-background mb-5">Síguenos</h3>
+        <div class="flex items-center gap-3 mb-6">
+          <a
+            href={contacto.redes.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+            class="h-10 w-10 inline-flex items-center justify-center rounded-full border border-background/30 hover:bg-accent hover:border-accent hover:text-foreground transition"
+          >
+            <Facebook size={18} />
+          </a>
+          <a
+            href={contacto.redes.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            class="h-10 w-10 inline-flex items-center justify-center rounded-full border border-background/30 hover:bg-accent hover:border-accent hover:text-foreground transition"
+          >
+            <Instagram size={18} />
+          </a>
+        </div>
+        <p class="text-sm text-background/70">{contacto.horario}</p>
+      </div>
+    </div>
+
+    <!-- Línea decorativa ocre -->
+    <div class="my-10 h-px bg-accent/30"></div>
+
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-background/60">
+      <p>© {year} Marganzo Restaurante. Todos los derechos reservados.</p>
+      <p>
+        Hecho con cariño en Campeche · <a href="#" class="hover:text-accent-300 transition">Aviso de Privacidad</a>
+      </p>
+    </div>
+  </div>
+</footer>

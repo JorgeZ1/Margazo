@@ -1,0 +1,149 @@
+---
+/*
+  Sección "Visítanos".
+  - Dos columnas: izquierda con info (dirección, horarios, teléfono, WhatsApp, correo, redes).
+  - Derecha con iframe de Google Maps embebido del Centro Histórico de Campeche.
+*/
+import {
+  MapPin, Clock, Phone, Mail, MessageCircle,
+  Facebook, Instagram,
+} from "lucide-astro";
+import { contacto } from "../i18n";
+
+// Coordenadas aproximadas del Centro Histórico de Campeche (Calle 8 #267).
+// Para usar coordenadas exactas: reemplaza el src del iframe con tu lugar de Google Maps.
+const mapsEmbedSrc =
+  "https://www.google.com/maps?q=Calle+8+267+Centro+San+Francisco+de+Campeche&output=embed";
+---
+
+<section id="visitanos" class="py-20 lg:py-32 bg-background-light">
+  <div class="container">
+    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+      <p class="ornament-line section-eyebrow mb-5">Visítanos</p>
+      <h2 class="section-title mb-6">Te esperamos en el Centro Histórico</h2>
+      <p class="text-foreground-muted leading-relaxed">
+        En el corazón colonial de San Francisco de Campeche, a unos pasos de los principales puntos turísticos.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+      <!-- Columna izquierda: información -->
+      <div class="reveal">
+        <ul class="space-y-7">
+          <li class="flex gap-5 items-start">
+            <div class="h-12 w-12 shrink-0 inline-flex items-center justify-center rounded-sm bg-primary/10 text-primary">
+              <MapPin size={22} strokeWidth={1.8} />
+            </div>
+            <div>
+              <p class="font-serif text-xl text-foreground mb-1">Dirección</p>
+              <p class="text-foreground-muted leading-relaxed">
+                {contacto.direccion.calle}<br />
+                {contacto.direccion.colonia}, {contacto.direccion.cp}<br />
+                {contacto.direccion.ciudad}, {contacto.direccion.estado}, {contacto.direccion.pais}
+              </p>
+            </div>
+          </li>
+
+          <li class="flex gap-5 items-start">
+            <div class="h-12 w-12 shrink-0 inline-flex items-center justify-center rounded-sm bg-primary/10 text-primary">
+              <Clock size={22} strokeWidth={1.8} />
+            </div>
+            <div>
+              <p class="font-serif text-xl text-foreground mb-1">Horarios</p>
+              <p class="text-foreground-muted leading-relaxed">
+                Lunes a Domingo<br />
+                7:00 a.m. — 11:00 p.m.<br />
+                <span class="text-xs italic">Servicio continuo todos los días</span>
+              </p>
+            </div>
+          </li>
+
+          <li class="flex gap-5 items-start">
+            <div class="h-12 w-12 shrink-0 inline-flex items-center justify-center rounded-sm bg-primary/10 text-primary">
+              <Phone size={22} strokeWidth={1.8} />
+            </div>
+            <div>
+              <p class="font-serif text-xl text-foreground mb-1">Teléfono</p>
+              <a href={contacto.telefonoLink} class="text-foreground-muted hover:text-primary transition leading-relaxed">
+                {contacto.telefono}
+              </a>
+            </div>
+          </li>
+
+          <li class="flex gap-5 items-start">
+            <div class="h-12 w-12 shrink-0 inline-flex items-center justify-center rounded-sm bg-primary/10 text-primary">
+              <MessageCircle size={22} strokeWidth={1.8} />
+            </div>
+            <div>
+              <p class="font-serif text-xl text-foreground mb-1">WhatsApp</p>
+              <a
+                href={contacto.whatsappInfo}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-foreground-muted hover:text-primary transition leading-relaxed"
+              >
+                Escríbenos para reservas y dudas
+              </a>
+            </div>
+          </li>
+
+          <li class="flex gap-5 items-start">
+            <div class="h-12 w-12 shrink-0 inline-flex items-center justify-center rounded-sm bg-primary/10 text-primary">
+              <Mail size={22} strokeWidth={1.8} />
+            </div>
+            <div>
+              <p class="font-serif text-xl text-foreground mb-1">Correo</p>
+              <a href={`mailto:${contacto.correo}`} class="text-foreground-muted hover:text-primary transition leading-relaxed">
+                {contacto.correo}
+              </a>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Redes sociales -->
+        <div class="mt-10 pt-8 border-t border-accent/30">
+          <p class="text-xs uppercase tracking-[0.25em] text-accent-600 mb-4">Síguenos en redes</p>
+          <div class="flex items-center gap-3">
+            <a
+              href={contacto.redes.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              class="h-11 w-11 inline-flex items-center justify-center rounded-full border border-foreground/20 text-foreground hover:bg-primary hover:border-primary hover:text-background transition"
+            >
+              <Facebook size={18} />
+            </a>
+            <a
+              href={contacto.redes.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              class="h-11 w-11 inline-flex items-center justify-center rounded-full border border-foreground/20 text-foreground hover:bg-primary hover:border-primary hover:text-background transition"
+            >
+              <Instagram size={18} />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha: mapa con moldura ocre simétrica -->
+      <div class="reveal relative" style="transition-delay:200ms">
+        <div class="relative border border-accent rounded-sm p-3 sm:p-4 h-full">
+          <div class="relative w-full h-[480px] lg:h-full min-h-[480px] rounded-sm overflow-hidden shadow-soft">
+            <iframe
+              src={mapsEmbedSrc}
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Ubicación de Marganzo Restaurante en Campeche"
+              class="w-full h-full"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

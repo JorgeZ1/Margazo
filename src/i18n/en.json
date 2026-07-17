@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Marganzo Restaurant | Traditional Campechan Cuisine in Campeche",
+    "description": "Marganzo Restaurant, an icon of Campechan cuisine in the historic center of San Francisco de Campeche. Seafood, period-dressed waitresses and live trio music.",
+    "ogImage": "/images/foto-04.jpg"
+  },
+  "nav": {
+    "inicio": "Home",
+    "cocina": "Our Cuisine",
+    "bebidas": "Drinks",
+    "lugar": "The Place",
+    "eventos": "Events",
+    "visitanos": "Visit Us",
+    "reservar": "Book"
+  }
+}

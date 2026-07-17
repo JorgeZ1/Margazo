@@ -1,0 +1,41 @@
+# Headers de seguridad para Marganzo Restaurante
+# Cloudflare Pages lee este archivo automáticamente y los aplica a todas las respuestas.
+# Resultado esperado en securityheaders.com: A o A+
+
+/*
+  # HSTS — fuerza HTTPS por 1 año (incluye subdominios)
+  # Una vez aplicado, el navegador nunca más intenta conectar por http://
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+  # Anti-clickjacking — nadie puede meter tu sitio dentro de un <iframe> en su web
+  X-Frame-Options: SAMEORIGIN
+
+  # Bloquea adivinanza de MIME types (vector raro de XSS)
+  X-Content-Type-Options: nosniff
+
+  # Política de referrer — solo manda el dominio, no la URL completa, a sitios externos
+  Referrer-Policy: strict-origin-when-cross-origin
+
+  # Permisos de APIs del navegador — apaga lo que no usamos
+  # (cámara, micrófono, geolocalización, USB, etc. — el sitio no los necesita)
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=()
+
+  # Content Security Policy — la "lista de invitados" del navegador.
+  # Define exactamente de qué dominios se permite cargar scripts, estilos, imágenes, etc.
+  # Si un atacante intentara inyectar un <script src="malicioso.com">, el navegador lo bloquearía.
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
+  # XSS legacy (navegadores antiguos)
+  X-XSS-Protection: 1; mode=block
+
+  # Cross-Origin policies — endurecen el aislamiento del sitio
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-site
+
+# Cache largo para assets versionados (Astro les pone hash al nombre)
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache moderado para imágenes
+/images/*
+  Cache-Control: public, max-age=604800

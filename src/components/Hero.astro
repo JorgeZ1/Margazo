@@ -1,0 +1,81 @@
+---
+/*
+  Hero a pantalla completa.
+  - Imagen de fondo: plato emblemático o fachada del restaurante.
+  - Overlay degradado oscuro suave para legibilidad.
+  - Título grande con tipografía serif y dos CTAs.
+*/
+import { UtensilsCrossed, MessageCircle } from "lucide-astro";
+import { getDictionary, contacto, type Locale } from "../i18n";
+
+export interface Props { locale?: Locale }
+const { locale = "es" } = Astro.props;
+const t = getDictionary(locale);
+
+// 📷 REEMPLAZAR: foto principal del hero (fachada colonial o plato emblemático en gran formato)
+const heroImage = "/images/foto-04.jpg";
+---
+
+<section id="inicio" class="relative h-[88vh] min-h-[600px] w-full overflow-hidden">
+  <!-- Imagen de fondo -->
+  <img
+    src={heroImage}
+    alt="Marganzo Restaurante - Cocina tradicional campechana"
+    class="absolute inset-0 h-full w-full object-cover scale-105 animate-fade-in-slow"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <!-- Overlay degradado oscuro suave para legibilidad -->
+  <div class="absolute inset-0 bg-gradient-overlay"></div>
+
+  <!-- Contenido centrado -->
+  <div class="relative h-full container flex flex-col items-center justify-center text-center text-background px-4">
+    <!-- Nombre del restaurante como marca destacada (con molduras ocre a los lados) -->
+    <div class="flex items-center justify-center gap-3 sm:gap-5 mb-4 sm:mb-5 reveal">
+      <span class="h-px w-8 sm:w-16 lg:w-24 bg-accent/70"></span>
+      <span class="font-serif text-3xl sm:text-5xl lg:text-6xl text-accent-200 tracking-wide leading-none">
+        {t.hero.brand}
+      </span>
+      <span class="h-px w-8 sm:w-16 lg:w-24 bg-accent/70"></span>
+    </div>
+
+    <!-- Tagline corto -->
+    <p class="section-eyebrow !text-accent-200 mb-5 sm:mb-6 reveal" style="transition-delay:120ms">
+      {t.hero.eyebrow}
+    </p>
+
+    <!-- Título grande -->
+    <h1 class="font-serif text-display-lg max-w-5xl reveal" style="transition-delay:240ms">
+      {t.hero.title}
+    </h1>
+
+    <!-- Subtítulo descriptivo -->
+    <p class="mt-6 sm:mt-8 max-w-2xl text-base sm:text-lg text-background/85 leading-relaxed reveal" style="transition-delay:360ms">
+      {t.hero.subtitle}
+    </p>
+
+    <!-- CTAs -->
+    <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 reveal" style="transition-delay:480ms">
+      <a href="/menu" class="btn-accent w-full sm:w-auto">
+        <UtensilsCrossed size={16} strokeWidth={2} />
+        {t.hero.ctaMenu}
+      </a>
+      <a
+        href={contacto.whatsappReserva}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-outline w-full sm:w-auto"
+      >
+        <MessageCircle size={16} strokeWidth={2} />
+        {t.hero.ctaWa}
+      </a>
+    </div>
+  </div>
+
+  <!-- Ornamento decorativo inferior, perfectamente centrado horizontalmente -->
+  <div class="absolute bottom-6 inset-x-0 flex justify-center reveal" style="transition-delay:640ms">
+    <span class="text-accent-200/70 text-[10px] sm:text-xs tracking-[0.4em] uppercase">
+      ✦ Campeche, México ✦
+    </span>
+  </div>
+</section>

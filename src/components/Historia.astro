@@ -1,0 +1,77 @@
+---
+/*
+  Sección "Nuestra Historia".
+  - Dos columnas: texto a la izquierda, foto colonial del restaurante a la derecha.
+  - Menciona el banquete a la Casa Blanca 1998 como pieza de prestigio.
+  - Tres "stats" decorativos al final para reforzar credibilidad.
+*/
+import { getDictionary, type Locale } from "../i18n";
+
+export interface Props { locale?: Locale }
+const { locale = "es" } = Astro.props;
+const t = getDictionary(locale);
+
+// 📷 REEMPLAZAR: foto interior/exterior colonial del restaurante para esta sección
+const fotoHistoria = "/images/foto-10.jpg";
+---
+
+<section id="historia" class="py-20 lg:py-32 bg-background">
+  <div class="container">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <!-- Columna izquierda: texto -->
+      <div class="reveal">
+        <p class="section-eyebrow mb-4">{t.historia.eyebrow}</p>
+        <h2 class="section-title mb-8">{t.historia.title}</h2>
+
+        <div class="space-y-5 text-foreground-muted leading-relaxed">
+          <p>{t.historia.p1}</p>
+          <p class="relative pl-5 border-l-2 border-accent text-foreground font-medium italic">
+            {t.historia.p2}
+          </p>
+          <p>{t.historia.p3}</p>
+        </div>
+
+        <!-- Stats decorativos -->
+        <div class="mt-10 grid grid-cols-3 gap-6 pt-8 border-t border-accent/30">
+          <div>
+            <p class="font-serif text-3xl lg:text-4xl text-primary">{t.historia.stat1Number}</p>
+            <p class="mt-2 text-xs text-foreground-muted leading-snug">{t.historia.stat1Label}</p>
+          </div>
+          <div>
+            <p class="font-serif text-3xl lg:text-4xl text-primary">{t.historia.stat2Number}</p>
+            <p class="mt-2 text-xs text-foreground-muted leading-snug">{t.historia.stat2Label}</p>
+          </div>
+          <div>
+            <p class="font-serif text-3xl lg:text-4xl text-primary">{t.historia.stat3Number}</p>
+            <p class="mt-2 text-xs text-foreground-muted leading-snug">{t.historia.stat3Label}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha: foto enmarcada estilo colonial -->
+      <!--
+        Moldura ocre simétrica envolviendo la foto en los 4 lados,
+        con padding uniforme entre borde y foto (estilo cuadro colonial).
+        La tarjeta "Casa Blanca 1998" sigue sobresaliendo como cédula de museo.
+      -->
+      <div class="reveal relative" style="transition-delay:200ms">
+        <div class="relative border border-accent rounded-sm p-3 sm:p-4">
+          <img
+            src={fotoHistoria}
+            alt="Interior colonial de Marganzo Restaurante en Campeche"
+            class="block w-full h-[460px] lg:h-[580px] object-cover rounded-sm shadow-soft"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <!-- Cartelita decorativa -->
+        <div class="hidden sm:block absolute -bottom-6 -left-6 bg-background border border-accent/40 p-5 max-w-[220px] shadow-soft">
+          <p class="font-serif text-lg text-foreground leading-tight">Casa Blanca 1998</p>
+          <p class="text-xs text-foreground-muted mt-2 leading-relaxed">
+            Banquete oficial servido para la visita presidencial estadounidense.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
